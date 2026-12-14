@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="A calm, simple place to keep track of what you need to do." />
+    <title>Daylist — a little more done</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylist home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>daylist</span>
+        </a>
+        <span class="saved-note"><span class="saved-dot"></span> Just for you, on this device</span>
+      </header>
+
+      <main>
+        <section class="welcome" aria-labelledby="page-title">
+          <div class="date-line"><span class="date-spark" aria-hidden="true">✳</span><span id="today-date"></span></div>
+          <h1 id="page-title">A little more <em>done.</em></h1>
+          <p class="intro">Make space for what matters today.</p>
+          <div class="progress-wrap" aria-label="Today's progress">
+            <div class="progress-copy"><span id="progress-message">Every little step counts.</span><span id="progress-value">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </section>
+
+        <section class="composer" aria-label="Add a task">
+          <span class="composer-plus" aria-hidden="true">+</span>
+          <form id="task-form">
+            <label class="sr-only" for="task-input">What needs doing?</label>
+            <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs doing?" autocomplete="off" required />
+            <button class="add-button" type="submit"><span>Add task</span><span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+
+        <div class="lists-grid">
+          <section class="task-section pending-section" aria-labelledby="pending-heading">
+            <div class="section-heading">
+              <div class="section-title"><span class="section-icon pending-icon" aria-hidden="true">◷</span><h2 id="pending-heading">Up next</h2></div>
+              <span class="count-pill" id="pending-count">0 pending</span>
+            </div>
+            <ul class="task-list" id="pending-list" aria-live="polite"></ul>
+            <div class="empty-state" id="pending-empty">
+              <span class="empty-illustration" aria-hidden="true">✳</span>
+              <p>All clear for now</p><span>A fresh start, or a moment to breathe.</span>
+            </div>
+          </section>
+
+          <section class="task-section completed-section" aria-labelledby="completed-heading">
+            <div class="section-heading">
+              <div class="section-title"><span class="section-icon completed-icon" aria-hidden="true">✓</span><h2 id="completed-heading">Done & dusted</h2></div>
+              <span class="count-pill completed-count" id="completed-count">0 completed</span>
+            </div>
+            <ul class="task-list" id="completed-list" aria-live="polite"></ul>
+            <div class="empty-state completed-empty" id="completed-empty">
+              <span class="empty-illustration" aria-hidden="true">☼</span>
+              <p>Nothing checked off yet</p><span>Your wins will find a home here.</span>
+            </div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>One thing at a time.</span><span class="footer-flower" aria-hidden="true">✳</span><span>You’re doing just fine.</span></footer>
+      </main>
+    </div>
+    <template id="task-template">
+      <li class="task-card">
+        <button class="complete-toggle" type="button" aria-label="Mark complete"></button>
+        <div class="task-content"><span class="task-text"></span><span class="task-time"></span></div>
+        <div class="task-actions">
+          <button class="icon-button edit-button" type="button" aria-label="Edit task" title="Edit task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.8 5.2 3 3M4 20l4.2-.8L19.2 8a2.1 2.1 0 0 0-3-3L5.2 16z"/></svg></button>
+          <button class="icon-button delete-button" type="button" aria-label="Delete task" title="Delete task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
